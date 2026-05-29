@@ -2,6 +2,14 @@
 
 A Trae AI skill for diagnosing and fixing ZCode desktop app issues on Linux/Ubuntu.
 
+---
+
+> 🏷️ **Limited** &nbsp;|&nbsp; **10% OFF Z.AI Coding Plan** &mdash; GLM 5.1 is a powerhouse for code generation. Get the discount through [Codex Launcher](https://rommark.dev/codex-launcher/).
+
+> 🏷️ **Free** &nbsp;|&nbsp; **Xiaomi MiMo 2.5 Pro — Free API Access** &mdash; Limited-time, no credit card. This is the model that built this project. [Get it →](https://claw.rommark.dev/blog/xiaomi-mimo-2-5-pro-free-api-ocenza.html)
+
+---
+
 ## What This Skill Fixes
 
 - GPU/JS crashes on launch (exit code 1002)
