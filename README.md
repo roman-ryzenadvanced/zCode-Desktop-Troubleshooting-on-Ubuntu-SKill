@@ -10,6 +10,14 @@ A Trae AI skill for diagnosing and fixing ZCode desktop app issues on Linux/Ubun
 - Broken config references (missing model catalog JSON files)
 - Complete ZCode reinstall from official .deb
 
+## Try the Companion Agent
+
+I created a fun agent called **「ZCode debug」** with TRAE Solo!
+
+Click the link below to duplicate it and use it together with this skill:
+
+🔗 **https://s.trae.ai/a/e164e1?region=sg**
+
 ## Usage
 
 Import this skill into Trae AI. When ZCode fails to launch or shows errors, invoke the skill for instant diagnosis and repair.
