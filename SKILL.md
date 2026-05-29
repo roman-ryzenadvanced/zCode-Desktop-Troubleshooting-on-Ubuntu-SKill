@@ -22,9 +22,11 @@ Check for these error patterns:
 | `GPU process launch failed: error_code=1002` | GPU process crash on Linux | Add `--disable-gpu --no-sandbox` to desktop entry |
 | `render-process-gone: launch-failed, exitCode=1002` | Sandbox/GPU issue | Same as above |
 | `deep-link 注册协议失败` | Protocol registration issue | Harmless warning, not the cause |
+| `EPERM: operation not permitted, open '...zcode.desktop'` | ZCode tried to overwrite immutable file | **GOOD** — means `chattr +i` is working, no action needed |
 | `ResponseStreamDisconnected` | Backend API proxy dropping streams | Use `builtin:zai` provider or accept reconnects |
 | `model_catalog_json` missing | Config references non-existent file | Remove `model_catalog_json` line from config.toml |
 | `chmod +x` issues | Desktop entry not executable | `chmod +x ~/.local/share/applications/zcode.desktop` |
+| ZCode desktop icon doesn't open | Desktop file overwritten by ZCode | Apply `chattr +i` immutable lock (see below) |
 
 ## Fix: Desktop Icon Not Working
 
@@ -213,6 +215,14 @@ lsattr ~/.local/share/applications/zcode.desktop
 # To later UNLOCK (if you need to edit it):
 sudo chattr -i ~/.local/share/applications/zcode.desktop
 ```
+
+**About the EPERM error in logs:** After applying `chattr +i`, you will still see this in ZCode's log:
+
+```
+error: Error: EPERM: operation not permitted, open '/home/roman/.local/share/applications/zcode.desktop'
+```
+
+This is **EXPECTED and GOOD** — it means the immutable lock is working! ZCode tried to overwrite the file but was blocked. The deep link protocol still registers successfully despite this error.
 
 **Note:** After running `chattr +i`, even ZCode's updater cannot modify the file. If you ever need to change the desktop entry yourself, first run `sudo chattr -i` to unlock it.
 

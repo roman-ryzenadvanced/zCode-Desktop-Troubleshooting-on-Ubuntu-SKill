@@ -14,9 +14,22 @@ A Trae AI skill for diagnosing and fixing ZCode desktop app issues on Linux/Ubun
 
 - GPU/JS crashes on launch (exit code 1002)
 - Broken desktop app icon not opening ZCode
+- ZCode repeatedly overwriting desktop entry (use immutable lock fix)
 - Stream disconnection errors during Codex agent use
 - Broken config references (missing model catalog JSON files)
 - Complete ZCode reinstall from official .deb
+
+## ⚠️ Important: Make the Fix Permanent
+
+ZCode's internal updater repeatedly overwrites the desktop entry, breaking the icon again. **After applying any fix, run:**
+
+```bash
+sudo chattr +i ~/.local/share/applications/zcode.desktop
+```
+
+This makes the desktop file **immutable** — ZCode can no longer overwrite it. You'll still see an `EPERM` error in logs (that's GOOD — it means the lock is working).
+
+To unlock later: `sudo chattr -i ~/.local/share/applications/zcode.desktop`
 
 ## Try the Companion Agent
 
