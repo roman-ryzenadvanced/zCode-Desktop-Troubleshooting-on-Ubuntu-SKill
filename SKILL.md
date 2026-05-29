@@ -177,6 +177,45 @@ gtk-update-icon-cache -f ~/.local/share/icons/hicolor/ 2>/dev/null
 gtk-launch zcode &
 ```
 
+## Make Desktop Entry Immutable (Permanent Fix)
+
+**Problem:** ZCode's internal updater/crash recovery repeatedly overwrites the desktop entry back to its broken default (with quotes, without `--disable-gpu --no-sandbox`), making the desktop icon stop working again.
+
+**Solution:** Make the desktop file immutable with `chattr +i` so ZCode cannot modify it.
+
+```bash
+# First, set up the correct desktop entry
+cat > ~/.local/share/applications/zcode.desktop << 'EOF'
+[Desktop Entry]
+Name=ZCode
+Comment=ZCode Desktop App
+GenericName=Code Editor
+Exec=/home/roman/.local/opt/zcode/opt/ZCode/zcode --disable-gpu --no-sandbox %U
+Terminal=false
+Type=Application
+Icon=zcode
+Categories=Development;IDE;TextEditor;
+MimeType=x-scheme-handler/zcode;
+Keywords=code;editor;development;ide;ai;
+StartupWMClass=ZCode
+StartupNotify=true
+EOF
+
+chmod +x ~/.local/share/applications/zcode.desktop
+
+# Then make it IMMUTABLE — ZCode cannot overwrite this
+sudo chattr +i ~/.local/share/applications/zcode.desktop
+
+# Verify it worked
+lsattr ~/.local/share/applications/zcode.desktop
+# Should show: ----i---------e-------
+
+# To later UNLOCK (if you need to edit it):
+sudo chattr -i ~/.local/share/applications/zcode.desktop
+```
+
+**Note:** After running `chattr +i`, even ZCode's updater cannot modify the file. If you ever need to change the desktop entry yourself, first run `sudo chattr -i` to unlock it.
+
 ## ZCode Binary Locations
 
 | Item | Path |
